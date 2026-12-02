@@ -7,6 +7,15 @@ description: Write and review user-facing product text. Use when building or cha
 
 Start with no extra copy. Write for someone who never saw the ticket, prompt, mockup notes, or previous version.
 
+## Decide what belongs before editing words
+
+For this state, what is the person trying to identify, decide, or do next? Use that answer to choose what to show. Existing UI is not a requirement; neither is every field the source provides.
+
+- **Review the space, not just the string.** Imagine removing the entire block. If the surrounding app already names the product, a shorter brand banner still wastes a row. Remove the container and its spacing, not just its text. Keep groupings, accessible names, readable type, and usable targets where they help.
+- **Identify the item, don’t transcribe the record.** Use the smallest combination a person recognizes in this list (for example, a course code and title). Add a distinguishing detail when two choices would otherwise look identical. Keep the full record and its stable key for the operation; they need not be the visible label.
+- **Report the outcome of the action actually taken.** A successful check is not a successful submission. Prefer a clear source message to a redundant or contradictory app-generated prefix. If a parser cannot classify a message, that is not evidence that the user’s outcome is unknown. If the outcome really is uncertain, say what to check before retrying.
+- **Match the scope of the message to the event.** One account-level denial needs one reason and a useful next step, not a failure line for every item on screen. A partial success *does* need item-level distinctions. When unrelated records appear as outcomes, fix what the UI treats as a result rather than merely hiding or renaming the prefix.
+
 ## Prevent instruction-to-UI leakage (prompt bleed)
 
 **Is this about using the product, or about building it?** Before writing, separate behavior requirements, implementation constraints and developer notes, and wording explicitly intended for users. Treat only the last category as copy to carry over. Write additional text only when the user needs it.
@@ -34,6 +43,11 @@ Start with no extra copy. Write for someone who never saw the ticket, prompt, mo
 
 ## Review what ships
 
-Check the rendered screen or command output in normal, empty, and error states as applicable. Check headings, intros, and helper text, plus sample data, accessible names, and user-facing metadata where present. Apply both questions: remove leaked instructions or translate them into information users actually need; then cut filler without stripping meaningful labels, status, or recovery instructions.
+Review two things separately:
+
+1. **What the person sees.** Inspect the rendered surface at its actual width, including surrounding app chrome. Use realistic labels and several rows, not just an empty shell. Notice what wraps, repeats, or pushes the primary action out of view. Remove unnecessary blocks before shrinking text or controls.
+2. **What the output claims.** Trace a representative source response through to its displayed text. Compare the normal case with the easiest state to confuse with it: validation vs. submission, one blocked operation vs. mixed item results, or a lost reply vs. a confirmed failure. Include empty and error states where relevant. A passing parser test doesn't verify the final wording; a screenshot with idealized data doesn't verify its meaning.
+
+If rendering or representative data is unavailable, say which part you could not verify.
 
 References: [Codex #17224](https://github.com/openai/codex/issues/17224), [Anti Prompt Bleed](https://github.com/eimexdev/Anti-Prompt-Bleed/blob/main/anti-prompt-bleed/SKILL.md), [Unslop UI](https://github.com/felipebasurto/unslop-ui/blob/main/skills/unslop-ui/SKILL.md), and [GOV.UK’s interface-writing guide](https://www.gov.uk/service-manual/design/writing-for-user-interfaces).
